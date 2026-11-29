@@ -1,0 +1,169 @@
+{
+  "shape": [
+    5,
+    6,
+    2
+  ],
+  "strips": [
+    {
+      "id": "north",
+      "rows": [
+        0,
+        2
+      ],
+      "baseline": 15000,
+      "seed": 1001
+    },
+    {
+      "id": "mid",
+      "rows": [
+        2,
+        4
+      ],
+      "baseline": 15000,
+      "seed": 1002
+    },
+    {
+      "id": "end",
+      "rows": [
+        4,
+        5
+      ],
+      "baseline": 25000,
+      "seed": 1003
+    }
+  ],
+  "calibration": [
+    {
+      "id": "C0",
+      "box": [
+        0,
+        0,
+        3,
+        6
+      ],
+      "gain": [
+        1,
+        0.5
+      ],
+      "bias": [
+        0.25,
+        -32
+      ]
+    },
+    {
+      "id": "C1",
+      "box": [
+        3,
+        0,
+        5,
+        6
+      ],
+      "gain": [
+        0.75,
+        0.75
+      ],
+      "bias": [
+        -10,
+        -12
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "id": "v0",
+      "available": [
+        "north",
+        "end"
+      ]
+    },
+    {
+      "id": "v1",
+      "available": [
+        "north",
+        "mid",
+        "end"
+      ]
+    },
+    {
+      "id": "v2",
+      "available": [
+        "north",
+        "mid",
+        "end"
+      ],
+      "replace": {
+        "C0": {
+          "gain": [
+            1,
+            0.5
+          ],
+          "bias": [
+            0.5,
+            -32
+          ]
+        }
+      }
+    }
+  ],
+  "windows": [
+    {
+      "id": "badge",
+      "box": [
+        1,
+        -1,
+        5,
+        5
+      ],
+      "centre": [
+        3,
+        2
+      ],
+      "min_weight": 8,
+      "variance_floor": 0.001
+    },
+    {
+      "id": "head",
+      "box": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "centre": [
+        0,
+        2
+      ],
+      "min_weight": 5,
+      "variance_floor": 1e-10
+    },
+    {
+      "id": "border",
+      "box": [
+        2,
+        4,
+        4,
+        6
+      ],
+      "centre": [
+        2,
+        5
+      ],
+      "min_weight": 1,
+      "variance_floor": 0.01
+    }
+  ],
+  "limits": {
+    "workspace_cells": 256,
+    "source_reads": [
+      3,
+      1,
+      0
+    ],
+    "large_shape": [
+      4003,
+      727,
+      6
+    ]
+  }
+}
