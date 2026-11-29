@@ -165,7 +165,7 @@
         2
       ],
       "min_weight": 2,
-      "variance_floor": 0.005
+      "variance_floor": 3525300
     }
   ],
   "limits": {
