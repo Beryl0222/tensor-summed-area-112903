@@ -151,6 +151,21 @@
       ],
       "min_weight": 1,
       "variance_floor": 0.01
+    },
+    {
+      "id": "dark-edge",
+      "box": [
+        2,
+        0,
+        4,
+        6
+      ],
+      "centre": [
+        2,
+        2
+      ],
+      "min_weight": 2,
+      "variance_floor": 0.005
     }
   ],
   "limits": {
@@ -165,5 +180,24 @@
       727,
       6
     ]
-  }
+  },
+  "requests": [
+    {
+      "id": "exposure-check",
+      "version": "v1",
+      "windows": [
+        "head",
+        "dark-edge"
+      ]
+    },
+    {
+      "id": "current-check",
+      "version": "v2",
+      "windows": [
+        "head",
+        "dark-edge",
+        "badge"
+      ]
+    }
+  ]
 }

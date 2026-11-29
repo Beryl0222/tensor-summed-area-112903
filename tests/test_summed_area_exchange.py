@@ -20,3 +20,16 @@ class ExchangeTests(unittest.TestCase):
         for x in bundle["strips"]:
             samples = np.random.default_rng(x["seed"]).integers(-2, 3, size=(7, 3))
             self.assertTrue(np.ptp(samples) > 0)
+
+    def test_exchange_relationships(self):
+        path = Path(__file__).resolve().parents[1] / "inputs" / "exchange.json"
+        bundle = json.loads(path.read_text(encoding="utf-8"))
+        partitions = bundle["strips"]
+        mark = bundle["calibration"][0]["box"][2]
+        window = next(w for w in bundle["windows"] if w["id"] == "dark-edge")
+        self.assertTrue(window["box"][0] < mark < window["box"][2])
+        self.assertTrue(partitions[1]["rows"][0] < mark < partitions[1]["rows"][1])
+        old, new = bundle["requests"]
+        self.assertEqual(old["windows"][1], new["windows"][1])
+        self.assertNotEqual(old["version"], new["version"])
+        self.assertEqual(bundle["limits"]["source_reads"][2], 0)
